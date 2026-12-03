@@ -1,0 +1,33 @@
+name: FileExplorer
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: 0.9.16
+targets:
+  FileExplorer:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: ZIPFoundation
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: FileExplorer
+        CFBundleShortVersionString: "2.0"
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        NSPhotoLibraryUsageDescription: Needed to open photos
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.fileexplorer
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Root/FileExplorer-Bridging-Header.h
+        TARGETED_DEVICE_FAMILY: "1,2"
